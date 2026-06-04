@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>World War I Power Bars</title>
+<style>
+  :root{
+    --bg:#06080a; --panel:#101417; --panel2:#171c20; --line:#2b3338; --text:#f2f2e8;
+    --muted:#aeb6ba; --blue:#1d74ff; --red:#e13434; --gold:#ffd34d; --green:#66d14f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at top,#15191d 0,#050607 55%,#000 100%);color:var(--text);font-family:Consolas, Monaco, 'Courier New', monospace;}
+  .wrap{max-width:1220px;margin:18px auto;padding:14px;border:4px solid #20262b;background:linear-gradient(180deg,#0d1013,#07090b);box-shadow:0 0 0 2px #000,0 0 25px rgba(0,0,0,.8) inset;}
+  h1{margin:2px 0 12px;text-align:center;font-size:36px;letter-spacing:4px;text-transform:uppercase;text-shadow:3px 3px #000;color:#f4f1e5;}
+  .sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;border:2px solid var(--line);background:#0b0e10;color:var(--muted);font-weight:bold;flex-wrap:wrap}
+  button{font-family:inherit;font-weight:bold;color:#eee;background:#20262c;border:2px solid #3a444b;padding:8px 12px;cursor:pointer;text-transform:uppercase;box-shadow:2px 2px 0 #000;}
+  button:hover{filter:brightness(1.25)}
+  .legend span{margin-right:18px;white-space:nowrap}.heart{color:#ff3333}.shield{color:#65d84b}.coin{color:#ffd044}.people{color:#55a6ff}
+  .section-title{font-size:27px;text-align:center;margin:16px 0 8px;font-weight:900;letter-spacing:3px;text-transform:uppercase;position:relative;}
+  .section-title.allies{color:var(--blue);text-shadow:0 0 10px rgba(29,116,255,.45)}
+  .section-title.central{color:var(--red);text-shadow:0 0 10px rgba(225,52,52,.45)}
+  .grid{display:grid;gap:8px}.nation{display:grid;grid-template-columns:230px repeat(4,1fr);gap:10px;align-items:center;min-height:75px;border:2px solid #222a30;background:linear-gradient(180deg,#151a1f,#0b0e11);padding:8px;box-shadow:0 0 0 1px #000 inset;}
+  .namebox{display:flex;align-items:center;gap:12px}.flag{width:78px;height:50px;border:2px solid #111;background:#222;box-shadow:2px 2px 0 #000;position:relative;overflow:hidden;flex:0 0 auto}.name{font-size:22px;line-height:1.05;text-transform:uppercase;font-weight:900;text-shadow:2px 2px #000}
+  .flag-fr{background:linear-gradient(90deg,#002395 0 33.33%,#fff 33.33% 66.66%,#ed2939 66.66%)}
+  .flag-ru{background:linear-gradient(#fff 0 33.33%,#0039a6 33.33% 66.66%,#d52b1e 66.66%)}
+  .flag-de{background:linear-gradient(#000 0 33.33%,#fff 33.33% 66.66%,#d00 66.66%)}
+  .flag-ot{background:#e30a17}.flag-ot:before{content:"";position:absolute;left:19px;top:12px;width:24px;height:24px;border-radius:50%;box-shadow:-7px 0 0 5px #fff}.flag-ot:after{content:"★";position:absolute;left:46px;top:13px;color:#fff;font-size:18px;transform:rotate(-15deg)}
+  .flag-it{background:linear-gradient(90deg,#009246 0 33.33%,#fff 33.33% 66.66%,#ce2b37 66.66%)}.flag-it:before{content:"";position:absolute;left:31px;top:13px;width:15px;height:19px;background:#d40000;border:2px solid #f0f0f0;border-radius:0 0 4px 4px}.flag-it:after{content:"♛";position:absolute;left:29px;top:1px;color:#d4af37;font-size:18px;text-shadow:0 1px #333}
+  .flag-ah{background:linear-gradient(90deg,#000 0 25%,#ffd400 25% 50%,#ce2939 50% 66.66%,#fff 66.66% 83.33%,#477050 83.33%)}.flag-ah:before{content:"♛";position:absolute;left:20px;top:9px;color:#d4af37;font-size:18px}.flag-ah:after{content:"♛";position:absolute;right:16px;top:9px;color:#d4af37;font-size:18px}
+  .flag-uk{background:#012169}.flag-uk:before{content:"";position:absolute;inset:-8px;background:linear-gradient(27deg,transparent 42%,#fff 42% 47%,#c8102e 47% 53%,#fff 53% 58%,transparent 58%),linear-gradient(-27deg,transparent 42%,#fff 42% 47%,#c8102e 47% 53%,#fff 53% 58%,transparent 58%),linear-gradient(90deg,transparent 42%,#fff 42% 58%,transparent 58%),linear-gradient(0deg,transparent 38%,#fff 38% 62%,transparent 62%),linear-gradient(90deg,transparent 46%,#c8102e 46% 54%,transparent 54%),linear-gradient(0deg,transparent 44%,#c8102e 44% 56%,transparent 56%)}
+  .flag-us{background:repeating-linear-gradient(#b22234 0 3.85px,#fff 3.85px 7.7px)}.flag-us:before{content:"";position:absolute;left:0;top:0;width:34px;height:27px;background:#3c3b6e}.flag-us:after{content:"✦ ✦ ✦ ✦\A ✦ ✦ ✦ ✦\A ✦ ✦ ✦ ✦\A ✦ ✦ ✦ ✦";white-space:pre;position:absolute;left:3px;top:1px;color:#fff;font-size:6px;line-height:6px;letter-spacing:1px}
+  .stat{display:grid;grid-template-columns:28px 1fr 58px;align-items:center;gap:7px}.icon{font-size:23px;text-align:center}.value{font-size:15px;font-weight:bold;color:#f5f5f5}
+  .bar{height:26px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:3px;border:2px solid #2f363b;background:#050606;box-shadow:0 0 0 1px #000 inset;cursor:pointer}
+  .seg{border:1px solid rgba(255,255,255,.12);background:#101316}.seg.on.red{background:linear-gradient(#ff5547,#b80e0e)}.seg.on.green{background:linear-gradient(#84ff62,#279017)}.seg.on.gold{background:linear-gradient(#ffe578,#c48b00)}.seg.on.blue{background:linear-gradient(#55b1ff,#135aa5)}
+  .evidence{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:2px solid #2c3339;background:#0c1013;padding:10px}.card h3{margin:0 0 8px;font-size:17px;color:#f2f2e8}textarea{width:100%;min-height:95px;background:#050708;color:#f5f5f5;border:2px solid #303940;padding:8px;font-family:inherit;resize:vertical}
+  .scale{text-align:center;margin:14px auto 0;border:2px solid #2c3339;padding:9px;max-width:520px;background:#0a0d0f;color:#ddd;font-weight:bold}.scale .bad{color:#ff3333}.scale .good{color:#8df25f}.star{color:#ffd84a}
+  .note{font-size:12px;color:#9fa8ad;text-align:center;margin-top:8px}
+  @media(max-width:900px){.nation{grid-template-columns:1fr}.stat{grid-template-columns:28px 1fr 58px}.evidence{grid-template-columns:1fr}h1{font-size:25px}.name{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>WORLD WAR I — POWER BARS</h1>
+  <div class="sub">
+    <div class="legend"><b>LEGEND:</b> <span><b class="heart">❤</b> National Power</span><span><b class="shield">🛡</b> Military</span><span><b class="coin">🪙</b> Economy</span><span><b class="people">👥</b> Population / Manpower</span></div>
+    <div><button onclick="setPreset('start')">Start 1914</button> <button onclick="setPreset('end')">End 1918</button> <button onclick="resetBars()">Reset</button></div>
+  </div>
+  <div class="section-title allies">⇐ ALLIES ⇒</div>
+  <div id="allies" class="grid"></div>
+  <div class="section-title central">⇐ CENTRAL POWERS ⇒</div>
+  <div id="central" class="grid"></div>
+  <div class="scale">SCALE: <span class="bad">0 = COLLAPSE</span> &nbsp; <span class="star">★</span> &nbsp; <span class="good">100 = PEAK POTENTIAL</span></div>
+  <div class="note">Period-style flags are simplified classroom icons.</div>
+  <div class="evidence">
+    <div class="card"><h3>Evidence the Allies were strengthening</h3><textarea placeholder="Record evidence from the video / sources here..."></textarea></div>
+    <div class="card"><h3>Evidence the Central Powers were weakening</h3><textarea placeholder="Record evidence from the video / sources here..."></textarea></div>
+  </div>
+</div>
+<script>
+const presets={
+ start:{'United Kingdom':[85,80,85,75],France:[80,75,75,70],Russia:[70,60,60,90],Italy:[60,55,50,60],'United States':[55,50,90,85],'German Empire':[90,90,85,70],'Austria-Hungary':[65,60,60,50],'Ottoman Empire':[50,45,40,40]},
+ end:{'United Kingdom':[72,72,67,58],France:[60,60,50,48],Russia:[5,5,15,20],Italy:[48,45,38,45],'United States':[95,85,100,95],'German Empire':[25,25,15,35],'Austria-Hungary':[5,5,5,10],'Ottoman Empire':[10,10,8,15]}
+};
+const nations=[
+ ['allies','United Kingdom','uk'],['allies','France','fr'],['allies','Russia','ru'],['allies','Italy','it'],['allies','United States','us'],
+ ['central','German Empire','de'],['central','Austria-Hungary','ah'],['central','Ottoman Empire','ot']
+];
+const stats=[['❤','red'],['🛡','green'],['🪙','gold'],['👥','blue']];
+let values=JSON.parse(JSON.stringify(presets.start));
+function render(){document.getElementById('allies').innerHTML='';document.getElementById('central').innerHTML='';nations.forEach(([side,name,flag])=>{const row=document.createElement('div');row.className='nation';row.innerHTML=`<div class="namebox"><div class="flag flag-${flag}"></div><div class="name">${name}</div></div>`;stats.forEach(([ic,col],i)=>{const stat=document.createElement('div');stat.className='stat';const score=values[name][i];stat.innerHTML=`<div class="icon ${col}">${ic}</div><div class="bar" title="Click to change score"></div><div class="value">${score} / 100</div>`;const bar=stat.querySelector('.bar');for(let s=1;s<=10;s++){const seg=document.createElement('div');seg.className='seg '+(s<=Math.round(score/10)?'on '+col:'');bar.appendChild(seg)}bar.onclick=(e)=>{const rect=bar.getBoundingClientRect();let newScore=Math.ceil(((e.clientX-rect.left)/rect.width)*10)*10;newScore=Math.max(0,Math.min(100,newScore));values[name][i]=newScore;render();};row.appendChild(stat)});document.getElementById(side).appendChild(row);});}
+function setPreset(p){values=JSON.parse(JSON.stringify(presets[p]));render();}
+function resetBars(){Object.keys(values).forEach(k=>values[k]=[50,50,50,50]);render();}
+render();
+</script>
+</body>
+</html>
